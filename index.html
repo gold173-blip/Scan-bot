@@ -9,7 +9,7 @@
   <style>
     :root {
       --bg: #090A0F;
-      --card: rgba(24, 27, 36, 0.72);
+      --card: rgba(24, 27, 36, 0.82);
       --card-solid: #161922;
       --accent: #FF4D6D;
       --accent-2: #FF758F;
@@ -19,229 +19,91 @@
       --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px 16px 90px;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-    /* Фоновое неоновое свечение */
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 90px; min-height: 100vh; position: relative; overflow-x: hidden; }
     body::before {
-      content: "";
-      position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      height: 340px;
+      content: ""; position: fixed; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 340px; height: 340px;
       background: radial-gradient(circle, rgba(255, 77, 109, 0.22) 0%, rgba(9, 10, 15, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
+      pointer-events: none; z-index: 0;
     }
     .container { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
-
-    /* Шапка */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .logo-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), #C9184A);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
     }
     h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
     .subtitle { color: var(--muted); font-size: 12px; margin-top: 1px; }
-    .pill-badge {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gold);
-    }
+    .pill-badge { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; color: var(--gold); }
 
-    /* Зона загрузки */
     .upload-box {
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px dashed rgba(255, 77, 109, 0.45);
-      border-radius: 20px;
-      padding: 26px 16px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-      margin-bottom: 16px;
+      background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1.5px dashed rgba(255, 77, 109, 0.45); border-radius: 20px; padding: 24px 16px;
+      text-align: center; cursor: pointer; display: block; margin-bottom: 10px;
       transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
     .upload-box:active { transform: scale(0.97); border-color: var(--accent); background: rgba(255, 77, 109, 0.08); }
-    .upload-circle {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: rgba(255, 77, 109, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-    .upload-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .upload-circle { width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 50%; background: rgba(255, 77, 109, 0.14); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .upload-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
     .upload-hint { color: var(--muted); font-size: 12px; }
-    input[type="file"] { display: none; }
+    input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 
-    .preview-wrap { position: relative; display: none; margin-bottom: 16px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #000; }
-    .preview-img { width: 100%; max-height: 190px; object-fit: contain; display: block; }
-
-    /* Сегментированный переключатель режимов */
-    .modes {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 16px;
-      background: var(--card-solid);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+    .manual-toggle {
+      width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--muted); padding: 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      margin-bottom: 14px; cursor: pointer;
     }
-    .mode-btn {
-      flex: 1;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .manual-box { display: none; margin-bottom: 14px; }
+    .manual-box textarea {
+      width: 100%; height: 95px; background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; color: var(--text); font-size: 14px; resize: none; margin-bottom: 8px;
     }
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--accent), #D90429);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(255, 77, 109, 0.35);
+    .manual-submit {
+      width: 100%; background: var(--accent); color: #fff; border: none; padding: 12px;
+      border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    /* Прогресс-бар */
-    .progress-wrap {
-      display: none;
-      margin-bottom: 16px;
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      padding: 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-    }
+    .preview-wrap { position: relative; display: none; margin-bottom: 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+    .preview-img { width: 100%; max-height: 170px; object-fit: contain; display: block; }
+
+    .modes { display: flex; gap: 6px; margin-bottom: 14px; background: var(--card-solid); padding: 5px; border-radius: 14px; border: 1px solid var(--border); }
+    .mode-btn { flex: 1; background: transparent; color: var(--muted); border: none; padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .mode-btn.active { background: linear-gradient(135deg, var(--accent), #D90429); color: #fff; box-shadow: 0 4px 14px rgba(255, 77, 109, 0.35); }
+
+    .progress-wrap { display: none; margin-bottom: 14px; background: var(--card); padding: 16px; border-radius: 16px; border: 1px solid var(--border); }
     .progress-text { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; justify-content: space-between; }
     .bar-bg { height: 7px; background: rgba(255, 255, 255, 0.08); border-radius: 6px; overflow: hidden; }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 6px;
-      transition: width 0.2s ease;
-      box-shadow: 0 0 10px rgba(255, 77, 109, 0.6);
-    }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 6px; transition: width 0.2s ease; }
 
-    /* Карточка результата */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
     .result-card {
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 20px;
-      padding: 18px;
-      display: none;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 24px;
+      background: var(--card); border-radius: 20px; padding: 18px; display: none;
+      border: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 22px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      animation: fadeUp 0.3s ease;
     }
     .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .badge { font-size: 11px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; }
-    .ratio-badge {
-      background: rgba(255, 77, 109, 0.16);
-      color: var(--accent-2);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-    }
+    .ratio-badge { background: rgba(255, 77, 109, 0.16); color: var(--accent-2); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; }
     .actions { display: flex; gap: 6px; }
-    .small-btn {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .small-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.16); }
+    .small-btn { background: rgba(255, 255, 255, 0.09); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .small-btn.primary { background: rgba(255, 77, 109, 0.2); border-color: rgba(255, 77, 109, 0.4); color: #FFD6DF; }
-
     .result-text { font-size: 15px; line-height: 1.55; white-space: pre-line; color: #F4F6FA; }
-    .raw-toggle {
-      margin-top: 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .raw-text {
-      display: none;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
+    .raw-toggle { margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .raw-text { display: none; margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 10px; }
 
-    /* История */
-    .history-section { margin-top: 26px; }
+    .history-section { margin-top: 24px; }
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 2px; }
     .history-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
     .clear-btn { background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
     .history-list { display: flex; flex-direction: column; gap: 10px; }
-    .history-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-    .history-item:active { transform: scale(0.98); border-color: rgba(255, 77, 109, 0.4); }
+    .history-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
     .history-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
     .history-tag { background: rgba(255, 255, 255, 0.06); padding: 3px 8px; border-radius: 6px; color: var(--text); font-weight: 600; }
     .history-snippet { font-size: 13px; line-height: 1.45; color: #D8DCE6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .empty-history {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      padding: 22px 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
+    .empty-history { text-align: center; font-size: 13px; color: var(--muted); padding: 20px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
   </style>
 </head>
 <body>
@@ -254,15 +116,21 @@
           <p class="subtitle">Умная выжимка из фото и скринов</p>
         </div>
       </div>
-      <span class="pill-badge">OCR AI</span>
+      <span class="pill-badge">v3.0</span>
     </div>
 
-    <label class="upload-box">
+    <label class="upload-box" for="imageInput">
       <div class="upload-circle">📸</div>
       <div class="upload-title">Загрузить слайд или скриншот</div>
       <div class="upload-hint">Камера или галерея • RU / EN</div>
       <input type="file" id="imageInput" accept="image/*" />
     </label>
+
+    <button class="manual-toggle" id="manualToggle">✍️ Или вставить текст вручную</button>
+    <div class="manual-box" id="manualBox">
+      <textarea id="manualInput" placeholder="Вставь сюда скопированный текст..."></textarea>
+      <button class="manual-submit" id="manualSubmit">Сократить текст</button>
+    </div>
 
     <div class="preview-wrap" id="previewWrap">
       <img id="preview" class="preview-img" alt="Предпросмотр" />
@@ -276,6 +144,20 @@
 
     <div class="progress-wrap" id="progressWrap">
       <div class="progress-text">
-        <span id="statusLabel">Распознаю текст...</span>
-        <span id="percentLabel">0%</span>
+        <span id="statusLabel">Подготовка фото...</span>
+        <span id="percentLabel">10%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <div class="badges">
+          <span class="badge">✨ Суть</span>
+          <span class="ratio-badge" id="ratioBadge">-0%</span>
+        </div>
+        <div class="actions">
+          <button class="small-btn" id="copyBtn">Копировать</button>
+          <button class="small-btn primary" id="shareBtn">В чат ↗</button>
+        </div>
       </div>
